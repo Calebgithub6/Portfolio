@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Time Peace — Modern & Sport Watches</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--black:#0d0d0d;--white:#f7f5f0;--accent:#c8a96e;--accent-dark:#a07840;--card:#161616;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(13,13,13,0.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,169,110,0.15);}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;letter-spacing:.06em;color:var(--accent);}
+.logo span{color:var(--white);}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#bbb;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{background:var(--accent);color:var(--black);border:none;padding:.55rem 1.3rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.nav-cta:hover{background:var(--accent-dark);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;background:radial-gradient(ellipse at 70% 50%,rgba(200,169,110,.07) 0%,transparent 65%),var(--black);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:520px;height:520px;border-radius:50%;border:1px solid rgba(200,169,110,.1);}
+.hero::after{content:'';position:absolute;right:-20px;top:50%;transform:translateY(-50%);width:360px;height:360px;border-radius:50%;border:1px solid rgba(200,169,110,.18);}
+.hero-content{max-width:600px;position:relative;z-index:1;}
+.hero-tag{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:600;line-height:1.08;margin-bottom:1.5rem;}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero p{font-size:1rem;color:#aaa;line-height:1.7;max-width:420px;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:var(--black);padding:.85rem 2rem;font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:none;transition:background .2s;}
+.btn-primary:hover{background:var(--accent-dark);}
+.btn-outline{background:transparent;color:var(--white);padding:.85rem 2rem;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(255,255,255,.2);transition:border-color .2s,color .2s;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+
+/* SECTIONS */
+section{padding:6rem 3rem;}
+.section-label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;margin-bottom:1rem;}
+.section-sub{color:#888;font-size:.95rem;line-height:1.7;max-width:540px;margin-bottom:3rem;}
+
+/* WATCHES */
+.watches-section{background:#0f0f0f;}
+.watches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:rgba(255,255,255,.04);}
+.watch-card{background:var(--card);display:flex;flex-direction:column;transition:background .25s,transform .25s;overflow:hidden;}
+.watch-card:hover{background:#1e1e1e;transform:translateY(-3px);}
+.watch-img-wrap{width:100%;aspect-ratio:1;overflow:hidden;background:#111;position:relative;}
+.watch-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.watch-card:hover .watch-img-wrap img{transform:scale(1.05);}
+.watch-badge{position:absolute;top:12px;left:12px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .6rem;background:var(--accent);color:var(--black);font-weight:500;}
+.watch-body{padding:1.4rem 1.5rem;flex:1;display:flex;flex-direction:column;}
+.watch-model{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem;}
+.watch-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;margin-bottom:.6rem;line-height:1.2;}
+.watch-desc{font-size:.82rem;color:#777;line-height:1.65;flex:1;margin-bottom:1rem;}
+.watch-specs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem;}
+.spec-tag{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border:1px solid rgba(200,169,110,.2);color:#999;}
+.watch-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.05);padding-top:1rem;}
+.watch-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--accent);font-weight:600;}
+.watch-order{padding:.5rem 1rem;background:transparent;border:1px solid rgba(200,169,110,.35);color:var(--accent);font-family:'DM Sans',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;}
+.watch-order:hover{background:var(--accent);color:var(--black);}
+
+/* ABOUT */
+.about-section{background:var(--black);}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;}
+.stat{border-left:2px solid var(--accent);padding-left:1rem;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;color:var(--accent);line-height:1;}
+.stat-label{font-size:.78rem;color:#777;margin-top:.2rem;}
+.about-visual{aspect-ratio:1;border:1px solid rgba(200,169,110,.15);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.about-visual::before{content:'';position:absolute;inset:20px;border:1px solid rgba(200,169,110,.08);border-radius:50%;}
+.about-visual::after{content:'';position:absolute;inset:50px;border:1px solid rgba(200,169,110,.12);border-radius:50%;}
+.watch-face{width:140px;height:140px;border-radius:50%;border:3px solid var(--accent);position:relative;z-index:1;display:flex;align-items:center;justify-content:center;background:#0d0d0d;}
+.hand-hour{position:absolute;bottom:50%;left:50%;transform-origin:bottom center;width:2px;height:38px;background:var(--white);border-radius:2px;}
+.hand-min{position:absolute;bottom:50%;left:50%;transform-origin:bottom center;width:1.5px;height:52px;background:var(--accent);border-radius:2px;}
+.hand-sec{position:absolute;bottom:50%;left:50%;transform-origin:bottom center;width:1px;height:58px;background:#e74c3c;border-radius:2px;}
+.watch-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);position:relative;z-index:2;}
+.social-links{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;}
+.social-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1.2rem;border:1px solid rgba(255,255,255,.1);font-size:.8rem;color:#bbb;cursor:pointer;transition:border-color .2s,color .2s;background:transparent;font-family:'DM Sans',sans-serif;}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);}
+.social-btn svg{width:16px;height:16px;flex-shrink:0;}
+
+/* CONTACT */
+.contact-section{background:#111;}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.contact-info p{color:#888;font-size:.92rem;line-height:1.8;margin-bottom:2rem;}
+.contact-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.2rem;}
+.contact-detail-icon{width:36px;height:36px;border:1px solid rgba(200,169,110,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem;}
+.contact-detail-text small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.15rem;}
+.contact-detail-text span{font-size:.9rem;color:#ccc;}
+.whatsapp-block{border:1px solid rgba(37,211,102,.25);padding:2.5rem;background:rgba(37,211,102,.03);}
+.wa-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:.5rem;}
+.wa-sub{font-size:.85rem;color:#777;margin-bottom:2rem;line-height:1.6;}
+.wa-btn{display:inline-flex;align-items:center;gap:.7rem;background:#25d366;color:#fff;padding:.9rem 1.8rem;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:none;transition:background .2s;width:100%;justify-content:center;}
+.wa-btn:hover{background:#1ebe5d;}
+.wa-icon{width:20px;height:20px;flex-shrink:0;}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(255,255,255,.06);padding:2rem 3rem;background:var(--black);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;}
+.footer-social{display:flex;gap:1rem;}
+.footer-social a{width:36px;height:36px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:border-color .2s;}
+.footer-social a:hover{border-color:var(--accent);}
+.footer-social svg{width:16px;height:16px;fill:#888;transition:fill .2s;}
+.footer-social a:hover svg{fill:var(--accent);}
+footer p{font-size:.78rem;color:#555;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-content>*{animation:fadeUp .7s ease both;}
+.hero-tag{animation-delay:.1s;}.hero h1{animation-delay:.25s;}.hero p{animation-delay:.4s;}.hero-btns{animation-delay:.55s;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}.nav-links{display:none;}
+  section{padding:4rem 1.5rem;}
+  .about-inner,.contact-inner{grid-template-columns:1fr;}
+  .hero{padding:7rem 1.5rem 4rem;}
+  footer{padding:2rem 1.5rem;}.footer-inner{flex-direction:column;text-align:center;}
+  .watches-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){.watches-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Time<span>Peace</span></div>
+  <div class="nav-links">
+    <a href="#watches">Collection</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="openWA('Hello! I want to order a watch from Time Peace.')">Order via WhatsApp</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Modern & Sport Timepieces</div>
+    <h1>Time is your <em>greatest</em> asset.</h1>
+    <p>Discover precision-crafted modern and sport watches, curated for those who move with purpose and style.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('watches').scrollIntoView({behavior:'smooth'})">Shop G-Shock Collection</button>
+      <button class="btn-outline" onclick="openWA('Hi! I have a question about Time Peace watches.')">Chat with Us</button>
+    </div>
+  </div>
+</div>
+
+<!-- WATCHES -->
+<section class="watches-section" id="watches">
+  <div class="section-label">Our Collection</div>
+  <div class="section-title">G-Shock Resin Series</div>
+  <p class="section-sub">10 hand-picked nonmetal G-Shock watches — tough resin builds, sport-ready features, all under $500. Built for real life.</p>
+  <div class="watches-grid" id="watchGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <div class="section-title">Passion for Precision</div>
+      <p style="color:#888;line-height:1.8;margin-bottom:1rem;font-size:.95rem;">At Time Peace, we believe a watch is more than a tool — it's an extension of who you are. We source modern and sport timepieces that combine craftsmanship with everyday wearability.</p>
+      <p style="color:#666;line-height:1.8;font-size:.9rem;">Based in Ghana, we serve customers who appreciate quality and style. Every piece in our collection is carefully selected and authentically guaranteed.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Watches Sold</div></div>
+        <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Brands Carried</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Authentic</div></div>
+        <div class="stat"><div class="stat-num">24h</div><div class="stat-label">WhatsApp Support</div></div>
+      </div>
+      <div class="social-links">
+        <button class="social-btn" onclick="window.open('https://www.facebook.com/search/top?q=Caleb%20Lawer%20Bee','_blank')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Caleb Lawer Bee
+        </button>
+        <button class="social-btn" onclick="window.open('https://www.instagram.com/obeylawerjnr','_blank')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          obey lawer jnr
+        </button>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="watch-face">
+        <div class="hand-hour" id="hHour"></div>
+        <div class="hand-min" id="hMin"></div>
+        <div class="hand-sec" id="hSec"></div>
+        <div class="watch-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Order or Enquire</div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <p>Have questions about a watch or want to check availability? Reach out — we respond fast and always keep it personal.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text"><small>Location</small><span>Accra, Ghana</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-text"><small>WhatsApp</small><span>+233 247 337 977</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📧</div>
+        <div class="contact-detail-text"><small>Email</small><span>caleblawerobey@gmail.com</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24" fill="#bbb" width="16" height="16"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
+        <div class="contact-detail-text"><small>Facebook</small><span>Caleb Lawer Bee</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24" fill="#bbb" width="16" height="16"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </div>
+        <div class="contact-detail-text"><small>Instagram</small><span>@obey lawer jnr</span></div>
+      </div>
+    </div>
+    <div class="whatsapp-block">
+      <div class="wa-title">Order via WhatsApp</div>
+      <p class="wa-sub">The easiest way to shop with us. Message us your choice, we confirm stock and delivery details — simple and fast.</p>
+      <button class="wa-btn" onclick="openWA('Hello Time Peace! I would like to browse your collection and place an order.')">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo">Time<span>Peace</span></div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/search/top?q=Caleb%20Lawer%20Bee" target="_blank" title="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/obeylawerjnr" target="_blank" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="mailto:caleblawerobey@gmail.com" title="Email">
+        <svg viewBox="0 0 24 24" fill="#888"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </a>
+    </div>
+    <p>&copy; 2025 Time Peace. All rights reserved. Ghana.</p>
+  </div>
+</footer>
+
+<script>
+const watches = [
+  {
+    model:"DW-5600E-1V",name:"G-Shock Classic Square",badge:"Bestseller",price:"$69",
+    desc:"The iconic square G-Shock that started it all. Resin case and band, EL backlight, and legendary 200m water resistance.",
+    specs:["200m Water Res.","EL Backlight","Stopwatch","Alarm"],
+    img:"https://images.casio.com/en/resource/media/watch/dw5600e1v/dw5600e1v_1.jpg",
+    fallback:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Casio_G-Shock_DW5600E.jpg/400px-Casio_G-Shock_DW5600E.jpg"
+  },
+  {
+    model:"GA-2100-1A1",name:"CasiOak Ana-Digi",badge:"Fan Favorite",price:"$99",
+    desc:"The hugely popular octagonal 'CasiOak'. Carbon Core Guard structure, slim profile, analog-digital display.",
+    specs:["Carbon Core","Ana-Digital","200m Water Res.","World Time"],
+    img:"https://images.casio.com/en/resource/media/watch/ga21001a1/ga21001a1_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Sports/GA-2100/assets/GA-2100-1A1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"GA-700-1A",name:"G-Shock Big Face",badge:"Bold Sport",price:"$99",
+    desc:"Extra-large face with a striking front-button design. Double LED light and bold resin construction for max visibility.",
+    specs:["Double LED","Front Button","200m Water Res.","World Time"],
+    img:"https://images.casio.com/en/resource/media/watch/ga7001a/ga7001a_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Basic/GA-700/assets/GA-700-1A.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"GBA-900-1A",name:"G-Squad Step Tracker",badge:"Smart Sport",price:"$130",
+    desc:"Bluetooth-connected fitness watch with step tracking, heart rate log sync, and sport timer modes.",
+    specs:["Bluetooth","Step Tracker","200m Water Res.","App Connect"],
+    img:"https://images.casio.com/en/resource/media/watch/gba9001a/gba9001a_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Sports/GBA-900/assets/GBA-900-1A.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"GW-9400-1",name:"Rangeman Solar",badge:"Survival",price:"$260",
+    desc:"Master of G survival watch. Triple Sensor (compass, altimeter/barometer, thermometer), solar powered, Multi-Band 6 atomic timekeeping.",
+    specs:["Tough Solar","Triple Sensor","Atomic Time","200m Water Res."],
+    img:"https://images.casio.com/en/resource/media/watch/gw94001/gw94001_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Master-of-G/GW-9400/assets/GW-9400-1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"DW-6900-1V",name:"Triple Eye Digital",badge:"Classic",price:"$79",
+    desc:"Iconic triple display window design born in the 90s. Resin build, EL backlight, with sport-ready shock resistance.",
+    specs:["Triple Display","EL Backlight","200m Water Res.","Stopwatch"],
+    img:"https://images.casio.com/en/resource/media/watch/dw69001v/dw69001v_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Basic/DW-6900/assets/DW-6900-1V.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"GA-2200-1A",name:"G-Shock Octagon Pro",badge:"New Model",price:"$110",
+    desc:"Enhanced CasiOak sibling with wider octagonal bezel and slimmer Carbon Core Guard case for a refined sport aesthetic.",
+    specs:["Carbon Core","Ana-Digital","Slim Profile","200m Water Res."],
+    img:"https://images.casio.com/en/resource/media/watch/ga22001a/ga22001a_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Basic/GA-2200/assets/GA-2200-1A.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"GA-110-1B",name:"G-Shock Street Icon",badge:"Bold",price:"$110",
+    desc:"Street-style standout with a massive face, magnetic resistance, and bold all-black resin construction. A streetwear icon.",
+    specs:["Magnetic Resist.","Ana-Digital","200m Water Res.","Double LED"],
+    img:"https://images.casio.com/en/resource/media/watch/ga1101b/ga1101b_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Basic/GA-110/assets/GA-110-1B.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"GW-M5610-1",name:"Solar Atomic Square",badge:"Zero Maintenance",price:"$150",
+    desc:"The ultimate everyday G-Shock — solar powered with Multi-Band 6 atomic time sync. Slim build in the classic square form.",
+    specs:["Tough Solar","Atomic Time","Slim Build","200m Water Res."],
+    img:"https://images.casio.com/en/resource/media/watch/gwm56101/gwm56101_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Basic/GW-M5610/assets/GW-M5610-1.png.transform/main-visual-sp/image.png"
+  },
+  {
+    model:"GA-900-1A",name:"G-Shock 7-Year Battery",badge:"7-Yr Battery",price:"$130",
+    desc:"Insane 7-year battery life with bold layered design. Ana-digital display with Super Illuminator for perfect night readability.",
+    specs:["7-Year Battery","Ana-Digital","Super Illuminator","200m Water Res."],
+    img:"https://images.casio.com/en/resource/media/watch/ga9001a/ga9001a_1.jpg",
+    fallback:"https://www.casio.com/content/dam/casio/product-info/locales/us/en/timepieces/G-SHOCK/Basic/GA-900/assets/GA-900-1A.png.transform/main-visual-sp/image.png"
+  }
+];
+
+function buildCards(){
+  const grid=document.getElementById('watchGrid');
+  watches.forEach(w=>{
+    const card=document.createElement('div');
+    card.className='watch-card';
+    card.innerHTML=`
+      <div class="watch-img-wrap">
+        <img src="${w.img}" alt="${w.name}" onerror="this.src='${w.fallback}'" loading="lazy"/>
+        <div class="watch-badge">${w.badge}</div>
+      </div>
+      <div class="watch-body">
+        <div class="watch-model">${w.model}</div>
+        <div class="watch-name">${w.name}</div>
+        <div class="watch-desc">${w.desc}</div>
+        <div class="watch-specs">${w.specs.map(s=>`<span class="spec-tag">${s}</span>`).join('')}</div>
+        <div class="watch-footer">
+          <div class="watch-price">${w.price}</div>
+          <button class="watch-order" onclick="openWA('Hi! I want to order the ${w.name} (${w.model}) — ${w.price}. Is it available?')">Order via WhatsApp</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+buildCards();
+
+function openWA(msg){
+  window.open('https://wa.me/233247337977?text='+encodeURIComponent(msg),'_blank');
+}
+
+function updateClock(){
+  const now=new Date();
+  const s=now.getSeconds(),m=now.getMinutes(),h=now.getHours()%12;
+  document.getElementById('hSec').style.transform=`translateX(-50%) rotate(${s*6}deg)`;
+  document.getElementById('hMin').style.transform=`translateX(-50%) rotate(${m*6+s*.1}deg)`;
+  document.getElementById('hHour').style.transform=`translateX(-50%) rotate(${h*30+m*.5}deg)`;
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
